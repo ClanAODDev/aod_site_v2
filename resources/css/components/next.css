@@ -321,6 +321,16 @@
         --next-video-opacity: 0.35;
     }
 
+    .next-hero .next-cover-video {
+        --next-video-opacity: 0.75;
+    }
+
+    .next-hero .next-cover-video::after {
+        background:
+            radial-gradient(ellipse 70% 60% at 50% 45%, rgba(12, 12, 12, 0.2), rgba(12, 12, 12, 0.8)),
+            linear-gradient(to bottom, rgba(27, 2, 2, 0.4), rgba(12, 12, 12, 0.9)), linear-gradient(rgba(34, 30, 30, 0.2), rgba(34, 30, 30, 0.2));
+    }
+
     @keyframes next-video-in {
         to {
             opacity: var(--next-video-opacity, 0.6);
