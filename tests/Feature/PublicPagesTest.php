@@ -1,6 +1,7 @@
 <?php
 
 use Carbon\CarbonImmutable;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Inertia\Testing\AssertableInertia;
@@ -59,6 +60,23 @@ describe('Public pages', function () {
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('next/fallen-angels')
                 ->has('fallen', 2));
+    });
+
+    it('lists divisions alphabetically', function () {
+        Http::swap(new Factory);
+        Http::fake([
+            '*/api/v1/discord-count' => Http::response(json_decode(file_get_contents(storage_path('testing/discord.json')), true)),
+            '*/api/v1/divisions' => Http::response(['data' => [
+                ['name' => 'World of Warcraft', 'show_on_site' => true, 'members_count' => 5],
+                ['name' => 'ARC Raiders', 'show_on_site' => true, 'members_count' => 50],
+                ['name' => 'battlefield', 'show_on_site' => true, 'members_count' => 200],
+            ]]),
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->where('divisions', fn ($divisions) => collect($divisions)->pluck('name')->all() === ['ARC Raiders', 'battlefield', 'World of Warcraft']));
     });
 
     it('renders a division with its leadership but without Discord IDs', function () {

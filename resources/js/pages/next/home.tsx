@@ -301,7 +301,6 @@ function Timeline({ years, videoId }: { years: number; videoId: string | null })
 
 function Divisions() {
     const { divisions } = usePage<SharedPageProps>().props;
-    const sorted = useMemo(() => [...divisions].sort((a, b) => (b.members_count ?? 0) - (a.members_count ?? 0)), [divisions]);
 
     return (
         <section id="divisions" className="border-t border-border px-4 py-24 sm:px-6">
@@ -309,11 +308,11 @@ function Divisions() {
                 Each division runs its own game with its own leadership, under one banner and one code of conduct.
             </SectionHeading>
 
-            {sorted.length === 0 ? (
+            {divisions.length === 0 ? (
                 <p className="text-center text-muted-foreground">Division data is unavailable right now.</p>
             ) : (
                 <ul className="mx-auto grid max-w-6xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {sorted.map((division, index) => (
+                    {divisions.map((division, index) => (
                         <li key={division.href}>
                             <Reveal delay={Math.min(index, 8) * 50}>
                                 <a href={nextDivisionHref(division.href)} className="next-division group">
