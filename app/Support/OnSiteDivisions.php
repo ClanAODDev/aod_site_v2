@@ -18,9 +18,9 @@ class OnSiteDivisions
 
     /**
      * The API returns divisions keyed by id rather than as a sequential list, and
-     * array_filter() preserves those keys - re-index with array_values() so this
-     * serializes as a JSON array (the Inertia `divisions` prop is typed as one),
-     * not an object.
+     * array_filter() preserves those keys. usort() re-indexes them while sorting
+     * by name, so this serializes as a JSON array (the Inertia `divisions` prop is
+     * typed as one), not an object.
      */
     private static function fetch(): array
     {
@@ -30,7 +30,7 @@ class OnSiteDivisions
 
         $onSite = array_filter($divisions, fn ($division) => isset($division['show_on_site']) && $division['show_on_site'] !== false);
 
-        return array_values(array_map(
+        $onSite = array_map(
             fn ($division) => [
                 'name' => $division['name'],
                 'slug' => $division['slug'] ?? null,
@@ -39,6 +39,10 @@ class OnSiteDivisions
                 'href' => route('division.show', Str::slug($division['name'])),
             ],
             $onSite
-        ));
+        );
+
+        usort($onSite, fn (array $a, array $b) => strnatcasecmp($a['name'], $b['name']));
+
+        return $onSite;
     }
 }
