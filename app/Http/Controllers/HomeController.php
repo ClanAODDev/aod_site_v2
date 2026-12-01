@@ -33,15 +33,20 @@ class HomeController extends Controller
 
     private function merch(): array
     {
-        $merch = config('aod.merch');
+        $merch = config('merch');
 
         return [
             'storeUrl' => $merch['store_url'],
-            'items' => collect($merch['items'])->shuffle()->take(self::MERCH_COUNT)->map(fn (array $item) => [
-                'name' => $item['name'],
-                'href' => "{$merch['store_url']}/{$item['slug']}",
-                'image' => "{$merch['image_base_url']}{$item['image_id']}{$merch['image_suffix']}",
-            ])->values()->all(),
+            'items' => collect($merch['items'])
+                ->groupBy('type')
+                ->shuffle()
+                ->take(self::MERCH_COUNT)
+                ->map(fn ($variants) => $variants->random())
+                ->map(fn (array $item) => [
+                    'name' => $item['name'],
+                    'href' => "{$merch['store_url']}/{$item['slug']}",
+                    'image' => "{$merch['image_base_url']}{$item['image_id']}{$merch['image_suffix']}",
+                ])->values()->all(),
         ];
     }
 
