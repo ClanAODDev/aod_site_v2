@@ -33,14 +33,14 @@ describe('Public pages', function () {
         $this->get('/')
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
-                ->where('merch.storeUrl', config('aod.merch.store_url'))
+                ->where('merch.storeUrl', config('merch.store_url'))
                 ->has('merch.items', 8)
-                ->where('merch.items.0.href', fn (string $href) => str_starts_with($href, config('aod.merch.store_url') . '/'))
-                ->where('merch.items.0.image', fn (string $image) => str_starts_with($image, config('aod.merch.image_base_url'))));
+                ->where('merch.items.0.href', fn (string $href) => str_starts_with($href, config('merch.store_url') . '/'))
+                ->where('merch.items.0.image', fn (string $image) => str_starts_with($image, config('merch.image_base_url'))));
     });
 
     it('shows one product of each type, chosen afresh on each visit', function () {
-        $typeBySlug = collect(config('aod.merch.items'))->mapWithKeys(fn (array $item) => [$item['slug'] => $item['type']]);
+        $typeBySlug = collect(config('merch.items'))->mapWithKeys(fn (array $item) => [$item['slug'] => $item['type']]);
         $selections = collect();
 
         foreach (range(1, 12) as $visit) {
@@ -59,7 +59,7 @@ describe('Public pages', function () {
     });
 
     it('lists every store product once, with a type and a distinct name', function () {
-        $items = collect(config('aod.merch.items'));
+        $items = collect(config('merch.items'));
 
         expect($items)->toHaveCount(32)
             ->and($items->pluck('slug')->unique())->toHaveCount(32)

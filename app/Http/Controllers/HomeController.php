@@ -33,7 +33,7 @@ class HomeController extends Controller
 
     private function merch(): array
     {
-        $merch = config('aod.merch');
+        $merch = config('merch');
 
         return [
             'storeUrl' => $merch['store_url'],
