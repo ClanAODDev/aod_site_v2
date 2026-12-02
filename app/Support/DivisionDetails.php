@@ -66,6 +66,17 @@ class DivisionDetails
                     ],
                     $data['screenshots'] ?? []
                 )),
+                'awards' => array_values(array_map(
+                    fn (array $award) => [
+                        'name' => $award['name'] ?? '',
+                        'image' => $award['image'] ?? null,
+                        'rarity' => $award['rarity'] ?? 'common',
+                        'rarityLabel' => $award['rarity_label'] ?? 'Common',
+                        'recipients' => $award['recipients'] ?? 0,
+                        'tiers' => $award['tiers'] ?? null,
+                    ],
+                    $data['awards'] ?? []
+                )),
                 'leadership' => array_values(array_map(
                     fn (array $leader) => [
                         'name' => $leader['name'] ?? '',

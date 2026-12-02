@@ -43,6 +43,11 @@
     --muted: #131619;
     --muted-foreground: #868b94;
     --dim-foreground: #5b616b;
+    --rarity-mythic: #ff5d6c;
+    --rarity-legendary: #ffa94d;
+    --rarity-epic: #c084fc;
+    --rarity-rare: #4da8ff;
+    --rarity-common: #8b95a5;
 
     --accent: #303338;
     --accent-foreground: #f4f5f7;

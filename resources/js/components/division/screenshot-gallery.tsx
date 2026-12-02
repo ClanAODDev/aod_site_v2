@@ -36,7 +36,7 @@ export function ScreenshotGallery({ screenshots }: { screenshots: Screenshot[] }
 
     return (
         <div className="my-10">
-            <h2 className="mb-5 text-xl font-semibold text-foreground uppercase">Screenshots</h2>
+            <h3 className="mb-5 text-xl font-semibold text-foreground uppercase">Screenshots</h3>
 
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
                 {screenshots.map((screenshot, index) => (

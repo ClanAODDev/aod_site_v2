@@ -93,13 +93,64 @@ describe('Division Pages', function () {
             $response = $this->get(route('division.show', 'cod'))->assertOk();
 
             $response->assertInertia(fn (AssertableInertia $page) => $page
-                ->where('division', fn ($division) => collect($division)->keys()->sort()->values()->all() === ['abbreviation', 'backdrop', 'backdropPosition', 'heroImage', 'icon', 'leadership', 'membersCount', 'name', 'screenshots', 'siteContentHtml', 'slug'])
+                ->where('division', fn ($division) => collect($division)->keys()->sort()->values()->all() === ['abbreviation', 'awards', 'backdrop', 'backdropPosition', 'heroImage', 'icon', 'leadership', 'membersCount', 'name', 'screenshots', 'siteContentHtml', 'slug'])
                 ->where('division.screenshots', [['url' => 'https://example.com/a.png', 'caption' => 'A']]));
 
             expect($response->getContent())
                 ->not->toContain('444444444444444444')
                 ->not->toContain('111111111111111111')
                 ->not->toContain('abc-123');
+        });
+
+        it('passes the divisions awards through without internal fields', function () {
+            $divisionData = json_decode(file_get_contents(storage_path('testing/division.json')), true);
+            $divisionData['data']['division'] += [
+                'icon' => 'https://example.com/icon.png',
+                'screenshots' => [],
+                'awards' => [[
+                    'name' => 'Loyal Soldier',
+                    'description' => 'Years of service',
+                    'image' => 'https://example.com/award.png',
+                    'rarity' => 'rare',
+                    'rarity_label' => 'Rare',
+                    'recipients' => 52,
+                    'tiers' => null,
+                    'id' => 99,
+                ]],
+            ];
+
+            Http::fake(['*/api/v1/divisions/cod*' => Http::response($divisionData, 200)]);
+
+            $this->get(route('division.show', 'cod'))
+                ->assertOk()
+                ->assertInertia(fn (AssertableInertia $page) => $page->where('division.awards', [[
+                    'name' => 'Loyal Soldier',
+                    'image' => 'https://example.com/award.png',
+                    'rarity' => 'rare',
+                    'rarityLabel' => 'Rare',
+                    'recipients' => 52,
+                    'tiers' => null,
+                ]]));
+        });
+
+        it('asks the tracker for the divisions awards', function () {
+            $divisionData = json_decode(file_get_contents(storage_path('testing/division.json')), true);
+
+            Http::fake(['*/api/v1/divisions/cod*' => Http::response($divisionData, 200)]);
+
+            $this->get(route('division.show', 'cod'))->assertOk();
+
+            Http::assertSent(fn ($request) => str_contains($request->url(), 'include-awards'));
+        });
+
+        it('has no awards when the tracker sends none', function () {
+            $divisionData = json_decode(file_get_contents(storage_path('testing/division.json')), true);
+
+            Http::fake(['*/api/v1/divisions/cod*' => Http::response($divisionData, 200)]);
+
+            $this->get(route('division.show', 'cod'))
+                ->assertOk()
+                ->assertInertia(fn (AssertableInertia $page) => $page->where('division.awards', []));
         });
 
         it('unfurls with the widest available image and a matching card', function (array $extra, string $image, string $card) {

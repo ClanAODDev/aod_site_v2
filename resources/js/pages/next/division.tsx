@@ -2,6 +2,7 @@ import { usePage } from '@inertiajs/react';
 import { ArrowLeft, ArrowRight, Shield, Users } from 'lucide-react';
 import type { CSSProperties } from 'react';
 
+import { DivisionAwards, type DivisionAward } from '@/components/division/awards';
 import { ScreenshotGallery } from '@/components/division/screenshot-gallery';
 import { NextLayout, nextDivisionHref } from '@/components/next/next-layout';
 import { SectionLinks } from '@/components/next/section-links';
@@ -28,6 +29,7 @@ interface DivisionDetail {
     backdropPosition: string | null;
     siteContentHtml: string | null;
     screenshots: { url: string; caption?: string }[];
+    awards: DivisionAward[];
     leadership: Leader[];
 }
 
@@ -49,7 +51,7 @@ function JoinButton({ className }: { className?: string }) {
 
 export default function DivisionPage({ division, foundedYear, currentYear }: DivisionProps) {
     const { divisions } = usePage<SharedPageProps>().props;
-    const { ref, links } = useSectionLinks(division.siteContentHtml);
+    const { ref, links } = useSectionLinks(division.slug);
     const others = divisions.filter((entry) => entry.slug !== division.slug);
 
     return (
@@ -105,18 +107,25 @@ export default function DivisionPage({ division, foundedYear, currentYear }: Div
 
             <section className="border-t border-border px-4 py-16 sm:px-6">
                 <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_20rem]">
-                    <div className="min-w-0">
+                    <div ref={ref} className="min-w-0">
                         <SectionLinks links={links} />
-                        <div ref={ref} className="next-prose">
+                        <div className="next-prose">
                             {division.siteContentHtml ? (
                                 <Prose html={division.siteContentHtml} />
                             ) : (
                                 <p className="text-muted-foreground">This division hasn't written its page yet. Leaders can add it in the tracker.</p>
                             )}
                         </div>
+                        {division.awards.length > 0 && (
+                            <div className="mt-12">
+                                <h2 className="next-heading mb-1 scroll-mt-24 text-3xl font-bold text-foreground uppercase">Awards</h2>
+                                <p className="mb-4 text-sm text-muted-foreground">Awards earned by {division.name} members.</p>
+                                <DivisionAwards awards={division.awards} />
+                            </div>
+                        )}
                         {division.screenshots.length > 0 && (
                             <div className="mt-12">
-                                <h2 className="next-heading mb-4 text-3xl font-bold text-foreground uppercase">From the field</h2>
+                                <h2 className="next-heading mb-4 scroll-mt-24 text-3xl font-bold text-foreground uppercase">From the field</h2>
                                 <ScreenshotGallery screenshots={division.screenshots} />
                             </div>
                         )}

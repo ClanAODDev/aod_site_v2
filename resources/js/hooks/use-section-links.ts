@@ -5,7 +5,7 @@ export interface SectionLink {
     label: string;
 }
 
-export function useSectionLinks(content?: string | null) {
+export function useSectionLinks(key?: string | null) {
     const ref = useRef<HTMLDivElement>(null);
     const [links, setLinks] = useState<SectionLink[]>([]);
 
@@ -17,7 +17,7 @@ export function useSectionLinks(content?: string | null) {
                 return { id: heading.id, label: heading.textContent ?? '' };
             }),
         );
-    }, [content]);
+    }, [key]);
 
     return { ref, links };
 }

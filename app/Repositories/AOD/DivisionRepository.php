@@ -21,6 +21,7 @@ class DivisionRepository extends Repository
                 'include-site' => true,
                 'include-settings' => true,
                 'include-screenshots' => true,
+                'include-awards' => true,
             ]
         );
     }
