@@ -782,6 +782,33 @@
         box-shadow: inset 0 0 0 1px var(--border-strong);
     }
 
+    .next-award {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        padding: 0.875rem;
+        background: color-mix(in srgb, var(--award-color) 6%, transparent);
+        box-shadow:
+            inset 0 0 0 1px var(--border),
+            inset 3px 0 0 var(--award-color);
+    }
+
+    .next-award-image {
+        flex: none;
+        width: 3.5rem;
+        height: 3.5rem;
+        object-fit: contain;
+    }
+
+    .next-award-rarity {
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--award-color);
+    }
+
     .next-rank {
         display: inline-grid;
         min-width: 3rem;
