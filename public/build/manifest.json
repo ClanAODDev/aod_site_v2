@@ -249,7 +249,7 @@
     "src": "resources/fonts/socicon.woff"
   },
   "resources/js/app-legacy.js": {
-    "file": "assets/app-legacy-C2KRl0WD.js",
+    "file": "assets/app-legacy-BEwEuDBs.js",
     "name": "app",
     "src": "resources/js/app-legacy.js",
     "isEntry": true,
@@ -278,7 +278,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-mzqsEs8_.js",
+    "file": "assets/app-BqWfZdzF.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
